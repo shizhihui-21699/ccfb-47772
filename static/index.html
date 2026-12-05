@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>变奏鸣钟编排工具</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>变奏鸣钟编排工具</h1>
+    <p class="subtitle">选钟数与方法 · 插入叫法 · 逐行看排 · 试听 · 自动搜索闭合编排</p>
+  </header>
+
+  <main class="layout">
+    <!-- 左: 控制区 -->
+    <section class="panel controls">
+      <h2>1. 方法与编排</h2>
+
+      <label class="field">
+        <span>方法</span>
+        <select id="method-select"></select>
+      </label>
+
+      <div class="method-meta" id="method-meta"></div>
+
+      <div class="field">
+        <span>插入叫法 (作用于下一个 lead 末尾)</span>
+        <div class="call-buttons">
+          <button class="call-btn plain" data-call="P">Plain (P)</button>
+          <button class="call-btn bob" data-call="B">Bob (B)</button>
+          <button class="call-btn single" data-call="S">Single (S)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span>叫法序列 (<span id="call-count">0</span> 个 lead)</span>
+        <div class="call-strip" id="call-strip"></div>
+        <div class="row-actions">
+          <button id="undo-call" class="ghost">撤销最后叫法</button>
+          <button id="clear-calls" class="ghost danger">清空</button>
+          <button id="plain-course" class="ghost">填入 plain course</button>
+        </div>
+      </div>
+
+      <div class="proof-box" id="proof-box">
+        <div class="proof-status" id="proof-status">尚未生成</div>
+        <div class="proof-detail" id="proof-detail"></div>
+      </div>
+
+      <h2>2. 自动搜索</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>最少 lead 数</span>
+          <input type="number" id="min-leads" min="1" max="30" value="5">
+        </label>
+        <label class="field">
+          <span>最多 lead 数</span>
+          <input type="number" id="max-leads" min="1" max="30" value="8">
+        </label>
+      </div>
+
+      <div class="field">
+        <span>允许的叫法</span>
+        <div class="check-row">
+          <label><input type="checkbox" class="call-type" value="P" checked> Plain</label>
+          <label><input type="checkbox" class="call-type" value="B" checked> Bob</label>
+          <label><input type="checkbox" class="call-type" value="S" checked> Single</label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>领奏钟 (铃号)</span>
+          <input type="number" id="conductor-bell" min="1" max="7" value="6">
+        </label>
+        <label class="field">
+          <span>叫法最小间隔 (lead)</span>
+          <input type="number" id="min-gap" min="0" max="20" value="0">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>领奏钟禁用位置 (逗号分隔的位置号, 留空=不限)</span>
+        <input type="text" id="forbidden-positions" placeholder="例如: 1,2">
+      </label>
+
+      <label class="field check-row">
+        <input type="checkbox" id="allow-same" checked>
+        <span>允许同类叫法相邻 (B-B / S-S)</span>
+      </label>
+
+      <div class="field">
+        <span>结尾音组合偏好 (可多选)</span>
+        <div class="check-row" id="music-presets"></div>
+      </div>
+
+      <button id="run-search" class="primary">搜索闭合编排</button>
+      <div id="search-status" class="search-status"></div>
+      <div id="search-results" class="search-results"></div>
+    </section>
+
+    <!-- 右: 行显示与试听 -->
+    <section class="panel viewer">
+      <div class="viewer-head">
+        <h2>逐行排序列</h2>
+        <div class="player">
+          <button id="play-all" class="primary">▶ 试听整段</button>
+          <button id="stop-play" class="ghost">■ 停止</button>
+          <label class="tempo">
+            速度
+            <input type="range" id="tempo" min="120" max="600" value="300">
+            <span id="tempo-val">300ms/行</span>
+          </label>
+        </div>
+      </div>
+      <div class="rows-meta" id="rows-meta"></div>
+      <div class="rows-scroll" id="rows-scroll"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
